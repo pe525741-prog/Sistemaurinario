@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Urinario — Guía Completa de Enfermería</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f4f8;
+  --bg2: #e4ecf4;
+  --panel: #ffffff;
+  --azul: #1a4f7a;
+  --azul2: #2d7dd2;
+  --azul-light: #deeaf9;
+  --verde: #1a7a5e;
+  --verde-light: #d4f1e9;
+  --rojo: #b03030;
+  --rojo-light: #fde8e8;
+  --naranja: #b05a10;
+  --naranja-light: #fdecd8;
+  --morado: #5a2d82;
+  --morado-light: #ede0f7;
+  --texto: #1a2332;
+  --texto2: #455a6e;
+  --texto3: #7a92a8;
+  --borde: #cddae8;
+  --sombra: 0 4px 24px rgba(26,79,122,0.10);
+}
+
+- { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+background: var(–bg);
+color: var(–texto);
+font-family: ‘DM Sans’, sans-serif;
+font-weight: 400;
+min-height: 100vh;
+}
+
+/* ─── HEADER ─── */
+.hero {
+background: linear-gradient(135deg, #0d3352 0%, #1a4f7a 50%, #1a6b6b 100%);
+color: white;
+padding: 3rem 1.5rem 2.5rem;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.hero::before {
+content: ‘’;
+position: absolute; inset: 0;
+background: url(“data:image/svg+xml,%3Csvg width=‘60’ height=‘60’ viewBox=‘0 0 60 60’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cg fill=‘none’ fill-rule=‘evenodd’%3E%3Cg fill=’%23ffffff’ fill-opacity=‘0.04’%3E%3Cpath d=‘M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z’/%3E%3C/g%3E%3C/g%3E%3C/svg%3E”);
+}
+.hero-badge {
+display: inline-block;
+background: rgba(255,255,255,0.15);
+border: 1px solid rgba(255,255,255,0.3);
+border-radius: 20px;
+padding: 0.3rem 1rem;
+font-size: 0.72rem;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+margin-bottom: 1.2rem;
+position: relative;
+}
+.hero h1 {
+font-family: ‘DM Serif Display’, serif;
+font-size: clamp(2rem, 6vw, 3.5rem);
+line-height: 1.1;
+margin-bottom: 0.6rem;
+position: relative;
+}
+.hero h1 em { font-style: italic; color: #7ecfd4; }
+.hero p {
+font-size: 0.92rem;
+opacity: 0.8;
+max-width: 560px;
+margin: 0 auto;
+position: relative;
+}
+
+/* ─── NAV TABS ─── */
+.nav-wrap {
+background: var(–panel);
+border-bottom: 2px solid var(–borde);
+position: sticky; top: 0; z-index: 100;
+box-shadow: 0 2px 12px rgba(26,79,122,0.08);
+}
+.nav-tabs {
+display: flex;
+overflow-x: auto;
+padding: 0.5rem 1rem;
+gap: 0.4rem;
+max-width: 1000px;
+margin: 0 auto;
+scrollbar-width: none;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+flex-shrink: 0;
+background: transparent;
+border: 1.5px solid var(–borde);
+color: var(–texto2);
+padding: 0.5rem 1rem;
+border-radius: 8px;
+font-size: 0.78rem;
+font-weight: 500;
+cursor: pointer;
+transition: all 0.2s;
+font-family: inherit;
+white-space: nowrap;
+}
+.tab-btn:hover { background: var(–azul-light); border-color: var(–azul2); color: var(–azul); }
+.tab-btn.active { background: var(–azul); border-color: var(–azul); color: white; font-weight: 600; }
+
+/* ─── CONTENT ─── */
+.content {
+max-width: 1000px;
+margin: 0 auto;
+padding: 2rem 1.2rem 5rem;
+}
+.seccion { display: none; animation: fadeUp 0.3s ease; }
+.seccion.activa { display: block; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+/* ─── CARDS ─── */
+.card {
+background: var(–panel);
+border-radius: 16px;
+padding: 1.6rem;
+margin-bottom: 1.4rem;
+box-shadow: var(–sombra);
+border: 1px solid var(–borde);
+}
+.card-header {
+display: flex; align-items: center; gap: 0.8rem;
+margin-bottom: 1.2rem;
+}
+.card-icon {
+width: 42px; height: 42px;
+border-radius: 10px;
+display: flex; align-items: center; justify-content: center;
+font-size: 1.3rem;
+flex-shrink: 0;
+}
+.card-icon.azul { background: var(–azul-light); }
+.card-icon.verde { background: var(–verde-light); }
+.card-icon.rojo { background: var(–rojo-light); }
+.card-icon.naranja { background: var(–naranja-light); }
+.card-icon.morado { background: var(–morado-light); }
+
+.card h2 {
+font-family: ‘DM Serif Display’, serif;
+font-size: 1.3rem;
+color: var(–azul);
+}
+.card.verde h2 { color: var(–verde); }
+.card.rojo h2 { color: var(–rojo); }
+.card.naranja h2 { color: var(–naranja); }
+.card.morado h2 { color: var(–morado); }
+
+.card h3 {
+font-size: 0.82rem;
+text-transform: uppercase;
+letter-spacing: 0.1em;
+color: var(–texto3);
+margin: 1.2rem 0 0.5rem;
+font-weight: 600;
+}
+.card p { font-size: 0.9rem; line-height: 1.75; color: var(–texto2); margin-bottom: 0.6rem; }
+.card ul, .card ol { padding-left: 1.3rem; }
+.card li { font-size: 0.9rem; line-height: 1.7; color: var(–texto2); margin-bottom: 0.4rem; }
+strong { color: var(–texto); font-weight: 600; }
+
+/* ─── GRID ─── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.4rem; }
+@media(max-width:620px){ .grid-2 { grid-template-columns: 1fr; } }
+
+/* ─── IMAGEN + CAPTION ─── */
+.img-card {
+background: var(–panel);
+border-radius: 16px;
+overflow: hidden;
+box-shadow: var(–sombra);
+border: 1px solid var(–borde);
+margin-bottom: 1.4rem;
+}
+.img-card img {
+width: 100%; display: block;
+max-height: 380px; object-fit: contain;
+background: #f8fafc;
+padding: 0.5rem;
+}
+.img-caption {
+padding: 0.9rem 1.2rem;
+font-size: 0.8rem;
+color: var(–texto3);
+border-top: 1px solid var(–borde);
+display: flex; align-items: center; gap: 0.4rem;
+}
+.img-caption::before { content: ‘📷’; font-size: 0.85rem; }
+
+/* ─── TABLA ─── */
+.table-wrap { overflow-x: auto; margin: 0.8rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+th { background: var(–azul); color: white; padding: 0.65rem 0.9rem; text-align: left; font-weight: 600; }
+td { padding: 0.6rem 0.9rem; border-bottom: 1px solid var(–borde); color: var(–texto2); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: var(–bg); }
+
+/* ─── PASOS ─── */
+.pasos { display: flex; flex-direction: column; gap: 0; margin: 1rem 0; }
+.paso {
+display: flex; align-items: flex-start; gap: 1rem;
+padding: 1rem 0;
+border-bottom: 1px solid var(–borde);
+position: relative;
+}
+.paso:last-child { border-bottom: none; }
+.paso-num {
+width: 34px; height: 34px; border-radius: 50%;
+background: var(–azul); color: white;
+font-weight: 700; font-size: 0.85rem;
+display: flex; align-items: center; justify-content: center;
+flex-shrink: 0; margin-top: 2px;
+}
+.paso-titulo { font-weight: 600; font-size: 0.92rem; color: var(–texto); margin-bottom: 0.25rem; }
+.paso-desc { font-size: 0.87rem; color: var(–texto2); line-height: 1.65; }
+
+/* ─── ACORDEÓN ─── */
+.acord { border: 1px solid var(–borde); border-radius: 12px; margin-bottom: 0.7rem; overflow: hidden; }
+.acord-head {
+background: var(–panel); padding: 1rem 1.2rem;
+cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+font-weight: 600; font-size: 0.88rem; color: var(–texto);
+transition: background 0.2s; user-select: none;
+}
+.acord-head:hover { background: var(–bg); }
+.acord-arrow { color: var(–azul2); font-size: 0.75rem; transition: transform 0.3s; }
+.acord.open .acord-arrow { transform: rotate(180deg); }
+.acord-body {
+display: none; padding: 1rem 1.2rem 1.2rem;
+font-size: 0.87rem; line-height: 1.75; color: var(–texto2);
+background: var(–bg); border-top: 1px solid var(–borde);
+animation: fadeUp 0.2s ease;
+}
+.acord-body ul, .acord-body ol { padding-left: 1.2rem; }
+.acord-body li { margin-bottom: 0.35rem; }
+.acord.open .acord-body { display: block; }
+
+/* ─── ALERTA ─── */
+.alerta {
+border-radius: 10px; padding: 0.9rem 1.1rem;
+margin: 0.8rem 0; font-size: 0.86rem; line-height: 1.65;
+display: flex; gap: 0.6rem;
+}
+.alerta .ico { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+.alerta.info { background: var(–azul-light); border-left: 4px solid var(–azul2); color: var(–azul); }
+.alerta.warn { background: var(–naranja-light); border-left: 4px solid var(–naranja); color: var(–naranja); }
+.alerta.danger { background: var(–rojo-light); border-left: 4px solid var(–rojo); color: var(–rojo); }
+.alerta.success { background: var(–verde-light); border-left: 4px solid var(–verde); color: var(–verde); }
+
+/* ─── BADGE ENFERMERÍA ─── */
+.enf-badge {
+display: inline-flex; align-items: center; gap: 0.4rem;
+background: var(–morado-light); color: var(–morado);
+border: 1px solid #c4a0e0;
+border-radius: 6px; padding: 0.2rem 0.6rem;
+font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+letter-spacing: 0.08em; margin-bottom: 0.8rem;
+}
+
+/* ─── ENFERMERÍA CARDS ─── */
+.enf-block {
+background: var(–morado-light);
+border: 1px solid #c4a0e0;
+border-radius: 12px;
+padding: 1.1rem 1.3rem;
+margin: 0.8rem 0;
+}
+.enf-block h4 { color: var(–morado); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem; display:flex;align-items:center;gap:0.4rem; }
+.enf-block ul { padding-left: 1.1rem; }
+.enf-block li { font-size: 0.86rem; color: #4a2068; line-height: 1.65; margin-bottom: 0.3rem; }
+
+/* ─── ECUACIÓN ─── */
+.ecuacion {
+background: #e8f4ff; border: 1px solid #b0d4f0;
+border-radius: 8px; padding: 0.7rem 1rem; margin: 0.7rem 0;
+font-family: ‘Courier New’, monospace; font-size: 0.88rem;
+color: var(–azul); text-align: center; font-weight: 600;
+}
+
+/* ─── DIAGRAMA FLUJO ORINA ─── */
+.flujo { display: flex; flex-direction: column; gap: 0; }
+.flujo-paso {
+display: flex; align-items: stretch; gap: 1rem; margin-bottom: 0;
+}
+.flujo-linea {
+display: flex; flex-direction: column; align-items: center; flex-shrink: 0;
+}
+.flujo-dot {
+width: 36px; height: 36px; border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+font-size: 0.85rem; font-weight: 700; color: white; flex-shrink: 0;
+}
+.flujo-connector { width: 2px; flex: 1; background: var(–borde); min-height: 16px; }
+.flujo-content { flex: 1; padding: 0 0 1.2rem 0; }
+.flujo-title { font-weight: 600; font-size: 0.92rem; color: var(–texto); }
+.flujo-sub { font-size: 0.84rem; color: var(–texto2); line-height: 1.6; margin-top: 0.2rem; }
+.flujo-valor {
+display: inline-block; background: var(–azul-light);
+color: var(–azul); font-size: 0.72rem; font-weight: 600;
+padding: 0.15rem 0.55rem; border-radius: 20px; margin-top: 0.3rem;
+}
+
+/* ─── QUIZ ─── */
+.quiz-wrap { display: flex; flex-direction: column; gap: 1.2rem; }
+.quiz-card {
+background: var(–panel); border: 1px solid var(–borde);
+border-radius: 14px; padding: 1.4rem;
+box-shadow: var(–sombra);
+}
+.quiz-num {
+font-size: 0.72rem; color: var(–texto3); text-transform: uppercase;
+letter-spacing: 0.1em; font-weight: 600; margin-bottom: 0.5rem;
+}
+.quiz-q { font-size: 0.92rem; font-weight: 600; color: var(–texto); margin-bottom: 1rem; line-height: 1.5; }
+.quiz-opts { display: flex; flex-direction: column; gap: 0.5rem; }
+.opt {
+background: var(–bg); border: 1.5px solid var(–borde);
+border-radius: 9px; padding: 0.65rem 1rem;
+font-size: 0.85rem; color: var(–texto2); cursor: pointer;
+transition: all 0.18s; text-align: left; font-family: inherit;
+}
+.opt:hover:not(:disabled) { border-color: var(–azul2); background: var(–azul-light); color: var(–azul); }
+.opt.correct { border-color: var(–verde); background: var(–verde-light); color: var(–verde); font-weight: 600; }
+.opt.wrong { border-color: var(–rojo); background: var(–rojo-light); color: var(–rojo); }
+.quiz-fb {
+margin-top: 0.9rem; padding: 0.75rem 1rem; border-radius: 9px;
+font-size: 0.84rem; line-height: 1.6; display: none;
+}
+.quiz-fb.ok { background: var(–verde-light); color: var(–verde); border: 1px solid #a8d8c8; }
+.quiz-fb.bad { background: var(–rojo-light); color: var(–rojo); border: 1px solid #e8b8b8; }
+.quiz-score {
+background: var(–azul); color: white;
+border-radius: 14px; padding: 1.5rem; text-align: center;
+margin-top: 1.5rem; display: none;
+}
+.quiz-score h3 { font-family: ‘DM Serif Display’, serif; font-size: 1.8rem; margin-bottom: 0.4rem; }
+.btn-reset {
+margin-top: 1.5rem; background: var(–azul2); color: white;
+border: none; padding: 0.75rem 2rem; border-radius: 9px;
+font-size: 0.88rem; font-weight: 600; cursor: pointer;
+font-family: inherit; transition: background 0.2s;
+}
+.btn-reset:hover { background: var(–azul); }
+
+/* ─── PROGRESS RING ─── */
+.score-ring { font-size: 3.5rem; margin-bottom: 0.5rem; }
+
+/* Scroll */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(–bg); }
+::-webkit-scrollbar-thumb { background: var(–borde); border-radius: 3px; }
+</style>
+
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Guía Completa · Basada en Guyton & Hall</div>
+  <h1>Sistema <em>Urinario</em><br>Anatomía, Fisiología & Enfermería</h1>
+  <p>Formación de orina · IVU · LRA · ERC · Diálisis · Trasplante · Preguntas de Examen</p>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="show('anatomia',this)">🏗️ Anatomía</button>
+    <button class="tab-btn" onclick="show('orina',this)">💧 Formación Orina</button>
+    <button class="tab-btn" onclick="show('ivu',this)">🦠 IVU</button>
+    <button class="tab-btn" onclick="show('lra',this)">⚡ LRA</button>
+    <button class="tab-btn" onclick="show('erc',this)">🔴 ERC</button>
+    <button class="tab-btn" onclick="show('dialisis',this)">🔄 Diálisis</button>
+    <button class="tab-btn" onclick="show('trasplante',this)">💚 Trasplante</button>
+    <button class="tab-btn" onclick="show('quiz',this)">🧠 Examen</button>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ═══════════════ ANATOMÍA ═══════════════ -->
+
+<div class="seccion activa" id="anatomia">
+
+  <div class="img-card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Urinary_system.svg/800px-Urinary_system.svg.png" alt="Sistema urinario completo" loading="lazy">
+    <div class="img-caption">Sistema urinario completo: riñones, uréteres, vejiga y uretra. Fuente: Wikimedia Commons (dominio público)</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon azul">🫘</div>
+      <h2>Riñones — Anatomía General</h2>
+    </div>
+    <p>Órganos retroperitoneales, pares, ubicados a nivel de T12–L3. El riñón derecho está ligeramente más bajo por el hígado. Cada uno pesa ~150 g y mide ~11 cm de largo. Guyton destaca que reciben el <strong>20–25% del gasto cardíaco</strong> (~1,200 mL/min).</p>
+    <h3>Zonas macroscópicas</h3>
+    <ul>
+      <li><strong>Corteza renal:</strong> contiene glomérulos, TCP y TCD. Color rojizo.</li>
+      <li><strong>Médula renal:</strong> pirámides de Malpighi (8–18); contiene asas de Henle y túbulos colectores.</li>
+      <li><strong>Pelvis renal:</strong> colecta orina de cálices; continúa con el uréter.</li>
+      <li><strong>Hilio renal:</strong> entrada de arteria renal, salida de vena renal y uréter.</li>
+      <li><strong>Columnas de Bertin:</strong> extensiones de corteza entre pirámides.</li>
+    </ul>
+    <div class="alerta info"><span class="ico">💡</span><div>El riñón tiene una <strong>cápsula fibrosa</strong> rodeada de grasa perirrenal (cápsula de Gerota). La grasa actúa como cojín protector.</div></div>
+  </div>
+
+  <div class="img-card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Kidney_cross-section.svg/800px-Kidney_cross-section.svg.png" alt="Corte transversal del riñón" loading="lazy">
+    <div class="img-caption">Corte transversal del riñón mostrando corteza, médula, pirámides y pelvis renal. Fuente: Wikimedia Commons</div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon azul">🩸</div>
+        <h2>Vascularización</h2>
+      </div>
+      <ul>
+        <li>Arteria renal → A. segmentaria (5, sin anastomosis)</li>
+        <li>A. interlobar → A. arcuata → A. interlobular</li>
+        <li><strong>Arteriola aferente</strong> → Glomérulo</li>
+        <li><strong>Arteriola eferente</strong> → capilares peritubulares / vasa recta</li>
+      </ul>
+      <div class="alerta warn"><span class="ico">⚠️</span><div>Las arterias segmentarias son <strong>terminales</strong>: sin anastomosis. Un infarto renal genera necrosis segmentaria.</div></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon azul">🗺️</div>
+        <h2>Vías Urinarias</h2>
+      </div>
+      <ul>
+        <li><strong>Cálices menores/mayores → Pelvis renal</strong></li>
+        <li><strong>Uréter:</strong> 25–30 cm, 3 estrechamientos (UPU, vasos ilíacos, UVU). Peristaltismo 1–5/min.</li>
+        <li><strong>Vejiga:</strong> detrusor, trígono, capacidad 300–400 mL.</li>
+        <li><strong>Uretra:</strong> esfínter interno (involuntario/liso) y externo (voluntario/estriado).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="img-card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Kidney_nephron_anatomy_en.svg/1000px-Kidney_nephron_anatomy_en.svg.png" alt="Anatomía de la nefrona" loading="lazy">
+    <div class="img-caption">Anatomía detallada de la nefrona con su vascularización. Fuente: Wikimedia Commons</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon azul">🔬</div>
+      <h2>La Nefrona — Unidad Funcional</h2>
+    </div>
+    <p>Cada riñón contiene <strong>~1 millón de nefronas</strong>. Guyton distingue:</p>
+    <div class="grid-2">
+      <div>
+        <h3>Nefrona cortical (85%)</h3>
+        <ul>
+          <li>Glomérulo en corteza externa</li>
+          <li>Asa de Henle corta</li>
+          <li>Capilares peritubulares</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Nefrona yuxtamedular (15%)</h3>
+        <ul>
+          <li>Glomérulo cerca de médula</li>
+          <li>Asa de Henle larga → concentra orina</li>
+          <li>Vasa recta</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Segmentos de la nefrona</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Segmento</th><th>Función principal</th><th>Localización</th></tr>
+        <tr><td>Corpúsculo renal (glomérulo + cápsula Bowman)</td><td>Filtración del plasma</td><td>Corteza</td></tr>
+        <tr><td>Túbulo Contorneado Proximal (TCP)</td><td>Reabsorción masiva (~65%)</td><td>Corteza</td></tr>
+        <tr><td>Asa de Henle (desc. + asc.)</td><td>Gradiente osmótico medular</td><td>Médula</td></tr>
+        <tr><td>Túbulo Contorneado Distal (TCD)</td><td>Ajuste fino NaCl</td><td>Corteza</td></tr>
+        <tr><td>Túbulo Colector (TC)</td><td>Concentración final, K⁺, H⁺</td><td>Médula</td></tr>
+      </table>
+    </div>
+    <h3>Aparato Yuxtaglomerular</h3>
+    <ul>
+      <li><strong>Células granulares:</strong> en arteriola aferente → secretan <strong>renina</strong>.</li>
+      <li><strong>Mácula densa:</strong> inicio del TCD, detecta [NaCl] → regula TFG y renina.</li>
+      <li><strong>Células mesangiales extraglomerulares:</strong> soporte y señalización.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════════ FORMACIÓN DE ORINA ═══════════════ -->
+
+<div class="seccion" id="orina">
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon azul">💧</div>
+      <h2>Formación de Orina — Paso a Paso (Guyton)</h2>
+    </div>
+    <p>Guyton describe tres procesos fundamentales: <strong>filtración glomerular → reabsorción tubular → secreción tubular</strong>. El resultado final: de 180 L filtrados/día, solo 1–2 L se excretan.</p>
+  </div>
+
+  <div class="card azul">
+    <h2 style="font-family:'DM Serif Display',serif;color:var(--azul);margin-bottom:1.2rem;">⚡ Paso 1: Filtración Glomerular</h2>
+    <div class="flujo">
+      <div class="flujo-paso">
+        <div class="flujo-linea">
+          <div class="flujo-dot" style="background:#1a4f7a;">1</div>
+          <div class="flujo-connector"></div>
+        </div>
+        <div class="flujo-content">
+          <div class="flujo-title">Plasma llega a la arteriola aferente</div>
+          <div class="flujo-sub">La sangre entra al ovillo capilar glomerular bajo presión hidrostática elevada.</div>
+          <span class="flujo-valor">P hidrostática glomerular: ~60 mmHg</span>
+        </div>
+      </div>
+      <div class="flujo-paso">
+        <div class="flujo-linea">
+          <div class="flujo-dot" style="background:#2d6a9f;">2</div>
+          <div class="flujo-connector"></div>
+        </div>
+        <div class="flujo-content">
+          <div class="flujo-title">Membrana de filtración de 3 capas</div>
+          <div class="flujo-sub"><strong>Endotelio fenestrado</strong> (poros 70–100 nm) → <strong>Membrana basal</strong> (carga negativa, barrera proteínas) → <strong>Podocitos</strong> (pedicelos con hendiduras de filtración).</div>
+        </div>
+      </div>
+      <div class="flujo-paso">
+        <div class="flujo-linea">
+          <div class="flujo-dot" style="background:#2d7dd2;">3</div>
+          <div class="flujo-connector"></div>
+        </div>
+        <div class="flujo-content">
+          <div class="flujo-title">Fuerzas de Starling determinan filtración</div>
+          <div class="flujo-sub">Presión neta de filtración = PGC − PBS − πGC + πBS</div>
+          <div class="ecuacion">PFN = 60 − 18 − 32 + 0 = 10 mmHg → TFG = 125 mL/min</div>
+        </div>
+      </div>
+      <div class="flujo-paso">
+        <div class="flujo-linea">
+          <div class="flujo-dot" style="background:#5b9fd4;">4</div>
+        </div>
+        <div class="flujo-content">
+          <div class="flujo-title">Ultrafiltrado entra al espacio de Bowman</div>
+          <div class="flujo-sub">Composición similar al plasma pero <strong>sin proteínas ni células</strong>. Agua, electrolitos, glucosa, aminoácidos, urea, creatinina pasan libremente.</div>
+          <span class="flujo-valor">180 L/día filtrados</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card verde">
+    <h2 style="font-family:'DM Serif Display',serif;color:var(--verde);margin-bottom:1.2rem;">🔄 Paso 2: Reabsorción Tubular</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Segmento</th><th>Reabsorbe</th><th>% Agua</th><th>Mecanismo clave</th></tr>
+        <tr><td><strong>TCP</strong></td><td>Na⁺, Cl⁻, HCO₃⁻, glucosa*, AA, K⁺, úrea</td><td>65%</td><td>Bomba Na/K-ATPasa + cotransportadores</td></tr>
+        <tr><td><strong>Rama desc. Henle</strong></td><td>Agua (muy permeable a H₂O)</td><td>15%</td><td>Osmosis pasiva</td></tr>
+        <tr><td><strong>Rama asc. gruesa Henle</strong></td><td>Na⁺, K⁺, 2Cl⁻ (NKCC2)</td><td>0%</td><td>Activo; IMPERMEABLE al agua</td></tr>
+        <tr><td><strong>TCD</strong></td><td>NaCl (NCC), Ca²⁺ (PTH)</td><td>5%</td><td>NCC sensible a tiazidas</td></tr>
+        <tr><td><strong>TC</strong></td><td>Na⁺ (ENaC), agua (ADH)</td><td>Variable</td><td>Aldosterona + ADH/AQP2</td></tr>
+      </table>
+    </div>
+    <div class="alerta success"><span class="ico">✅</span><div>*La glucosa se reabsorbe al <strong>100%</strong> en el TCP mediante SGLT2. El umbral renal de glucosa es ~180 mg/dL. Por encima → glucosuria (diabetes).</div></div>
+
+```
+<h3>Mecanismo Contracorriente (Concentración de Orina)</h3>
+<div class="acord">
+  <div class="acord-head" onclick="tog(this)">Multiplicador contracorriente (Asa de Henle) <span class="acord-arrow">▼</span></div>
+  <div class="acord-body">
+    <ol>
+      <li>Rama <strong>descendente</strong>: altamente permeable al agua → agua sale hacia intersticio hiperosmótico → líquido se concentra al bajar.</li>
+      <li>Rama <strong>ascendente gruesa</strong>: bombea activamente NaCl al intersticio (NKCC2) pero es <strong>impermeable al agua</strong>.</li>
+      <li>Resultado: gradiente osmótico progresivo, 300 mOsm/L en corteza → <strong>1200 mOsm/L en papila medular</strong>.</li>
+      <li>La <strong>úrea</strong> contribuye ~40% al gradiente medular (reciclada por UT-A1, UT-A3 del TC, regulada por ADH).</li>
+    </ol>
+  </div>
+</div>
+<div class="acord">
+  <div class="acord-head" onclick="tog(this)">Intercambiador contracorriente (Vasa Recta) <span class="acord-arrow">▼</span></div>
+  <div class="acord-body">
+    Los vasa recta bajan ganando solutos y perdiendo agua; al subir los devuelven. <strong>Mantienen el gradiente sin lavarlo.</strong> Su flujo lento es clave: si el flujo aumenta (ej. diuréticos de asa), el gradiente se destruye.
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="card rojo">
+    <h2 style="font-family:'DM Serif Display',serif;color:var(--rojo);margin-bottom:1.2rem;">🔁 Paso 3: Secreción Tubular</h2>
+    <p>Proceso por el que sustancias pasan de los capilares peritubulares al lumen tubular. Complementa la excreción y permite eliminar sustancias que no se filtraron suficientemente.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Sustancia secretada</th><th>Segmento</th><th>Importancia clínica</th></tr>
+        <tr><td>H⁺</td><td>TCP, TC</td><td>Regulación ácido-base</td></tr>
+        <tr><td>K⁺</td><td>TC (célula principal)</td><td>Aldosterona estimula excreción</td></tr>
+        <tr><td>NH₄⁺</td><td>TCP, asa, TC</td><td>Acidez titulable en acidosis</td></tr>
+        <tr><td>Creatinina (pequeña cantidad)</td><td>TCP</td><td>Sobreestima ligeramente TFG</td></tr>
+        <tr><td>Fármacos (penicilina, AINEs)</td><td>TCP</td><td>Transportadores OAT/OCT</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card naranja">
+    <h2 style="font-family:'DM Serif Display',serif;color:var(--naranja);margin-bottom:1.2rem;">⚖️ Paso 4: Regulación Hormonal Final</h2>
+    <div class="acord">
+      <div class="acord-head" onclick="tog(this)">ADH (Vasopresina) — Control del agua <span class="acord-arrow">▼</span></div>
+      <div class="acord-body">
+        <ul>
+          <li>Liberada por hipófisis posterior cuando ↑osmolaridad (&gt;280 mOsm/L) o ↓volemia.</li>
+          <li>Actúa en TC: receptor V2 → AMPc → fosforila AQP2 → inserción en membrana luminal → ↑permeabilidad al agua.</li>
+          <li>Sin ADH: orina diluida (~50 mOsm/L). Con ADH máxima: orina concentrada (~1200 mOsm/L).</li>
+          <li>Diabetes insípida: déficit de ADH (central) o resistencia (nefrogénica) → poliuria hipotónica.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="acord">
+      <div class="acord-head" onclick="tog(this)">SRAA — Control del sodio y volemia <span class="acord-arrow">▼</span></div>
+      <div class="acord-body">
+        <ul>
+          <li>↓PA / ↓NaCl en mácula densa / ↑simpático → Renina (células granulares)</li>
+          <li>Renina + Angiotensinógeno (hígado) → Angiotensina I → ECA (pulmón) → <strong>Angiotensina II</strong></li>
+          <li>Ang II: vasoconstricción, ↑PA, estimula aldosterona, ↑sed, ↑ADH</li>
+          <li>Aldosterona (suprarrenal): ↑ENaC en TC → retención de Na⁺ + agua, excreción de K⁺ y H⁺</li>
+          <li>IECAs y ARA-II bloquean este eje → usados en HTA, ERC, IC</li>
+        </ul>
+      </div>
+    </div>
+    <div class="acord">
+      <div class="acord-head" onclick="tog(this)">Péptido Natriurético Auricular (ANP) <span class="acord-arrow">▼</span></div>
+      <div class="acord-body">
+        Liberado por aurículas ante hipervolemia. Efectos opuestos al SRAA: vasodilatación aferente + vasoconstricción eferente → ↑TFG; inhibe Na⁺ en TC; inhibe renina y aldosterona → natriuresis y diuresis.
+      </div>
+    </div>
+  </div>
+
+  <div class="img-card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Physiology_of_Nephron.png/800px-Physiology_of_Nephron.png" alt="Fisiología de la nefrona" loading="lazy">
+    <div class="img-caption">Resumen de la fisiología de la nefrona: filtración, reabsorción y secreción. Fuente: Wikimedia Commons</div>
+  </div>
+</div>
+
+<!-- ═══════════════ IVU ═══════════════ -->
+
+<div class="seccion" id="ivu">
+
+  <div class="card rojo">
+    <div class="card-header">
+      <div class="card-icon rojo">🦠</div>
+      <h2 style="color:var(--rojo);">Infecciones de Vías Urinarias (IVU)</h2>
+    </div>
+    <p>Segundo tipo de infección nosocomial más frecuente. El agente causal más común es <strong>Escherichia coli</strong> (75–80% de IVU no complicadas).</p>
+    <div class="alerta danger"><span class="ico">🚨</span><div><strong>Factores de riesgo en mujeres:</strong> uretra corta, actividad sexual, embarazo, menopausia, uso de espermicidas, DM, instrumentación.</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon rojo">📍</div>
+        <h2 style="color:var(--rojo);">Clasificación IVU</h2>
+      </div>
+      <ul>
+        <li><strong>Bacteriuria asintomática:</strong> ≥10⁵ UFC/mL sin síntomas.</li>
+        <li><strong>Cistitis:</strong> vejiga y uretra. Síntomas bajos.</li>
+        <li><strong>Uretritis:</strong> afección de uretra.</li>
+        <li><strong>Pielonefritis aguda:</strong> afección de pelvis y parénquima renal.</li>
+        <li><strong>Pielonefritis crónica:</strong> episodios repetidos → cicatrices renales.</li>
+        <li><strong>IVU complicada:</strong> anomalía estructural, embarazo, inmunodepresión, sonda vesical.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon rojo">🔬</div>
+        <h2 style="color:var(--rojo);">Manifestaciones Clínicas</h2>
+      </div>
+      <h3>Cistitis (vías bajas)</h3>
+      <ul>
+        <li>Disuria, polaquiuria, urgencia miccional</li>
+        <li>Orina turbia, hematuria, olor fétido</li>
+        <li>Dolor suprapúbico</li>
+      </ul>
+      <h3>Pielonefritis (vías altas)</h3>
+      <ul>
+        <li>Fiebre &gt;38.5°C, escalofríos</li>
+        <li>Dolor lumbar (puñopercusión +)</li>
+        <li>Náusea, vómito, malestar general</li>
+        <li>Puede haber urosepsis</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon rojo">🔬</div>
+      <h2>Diagnóstico IVU</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Examen</th><th>Hallazgo significativo</th></tr>
+        <tr><td>Examen General de Orina (EGO)</td><td>Leucocituria (&gt;5 leuco/campo), nitritos +, esterasa leucocitaria +, hematuria</td></tr>
+        <tr><td>Urocultivo</td><td>≥10⁵ UFC/mL (gold standard). En IVU por sonda: ≥10³ UFC/mL</td></tr>
+        <tr><td>Hemocultivo</td><td>En pielonefritis con fiebre alta o sepsis</td></tr>
+        <tr><td>Biometría hemática</td><td>Leucocitosis con neutrofilia en pielonefritis</td></tr>
+        <tr><td>PCR/VSG</td><td>Elevadas en infección</td></tr>
+        <tr><td>USG renal</td><td>Descarta obstrucción, absceso, malformaciones</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon rojo">💊</div>
+      <h2>Tratamiento IVU</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Tipo</th><th>Primera línea</th><th>Duración</th></tr>
+        <tr><td>Cistitis no complicada</td><td>Nitrofurantoína, TMP-SMX, fosfomicina</td><td>3–7 días</td></tr>
+        <tr><td>Pielonefritis leve</td><td>Ciprofloxacino, TMP-SMX oral</td><td>7–14 días</td></tr>
+        <tr><td>Pielonefritis grave</td><td>Ceftriaxona IV, ampicilina+gentamicina IV</td><td>14 días</td></tr>
+        <tr><td>IVU en embarazo</td><td>Cefalexina, nitrofurantoína (no en 3er trim.)</td><td>7 días</td></tr>
+        <tr><td>IVU en sonda vesical</td><td>Solo tratar si sintomático; retirar/cambiar sonda</td><td>Según cultivo</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card morado">
+    <div class="enf-badge">🩺 Rol de Enfermería — IVU</div>
+    <div class="card-header">
+      <div class="card-icon morado">👩‍⚕️</div>
+      <h2 style="color:var(--morado);">Cuidados de Enfermería en IVU</h2>
+    </div>
+    <div class="enf-block">
+      <h4>📋 Valoración</h4>
+      <ul>
+        <li>Evaluar síntomas urinarios: disuria, frecuencia, urgencia, hematuria</li>
+        <li>Temperatura, signos vitales, dolor lumbar (escala EVA)</li>
+        <li>Características de la orina: color, olor, turbidez</li>
+        <li>Antecedentes: IVU previas, DM, embarazo, sonda vesical</li>
+      </ul>
+    </div>
+    <div class="enf-block">
+      <h4>🎯 Intervenciones</h4>
+      <ul>
+        <li><strong>Recolección correcta de muestra de orina</strong> (técnica de chorro medio, limpieza previa, recipiente estéril)</li>
+        <li>Administrar antibióticos según prescripción y verificar alergias</li>
+        <li>Vigilar respuesta al tratamiento: temperatura, síntomas</li>
+        <li>Promover ingesta de líquidos 2–3 L/día (si no hay contraindicación)</li>
+        <li>Mantenimiento de sonda vesical con técnica aséptica (CAUTI prevention)</li>
+        <li>Cambio de sonda según protocolo; no irrigar rutinariamente</li>
+      </ul>
+    </div>
+    <div class="enf-block">
+      <h4>📚 Educación al paciente</h4>
+      <ul>
+        <li>Higiene perineal: limpieza de adelante hacia atrás en mujeres</li>
+        <li>Orinar después del coito</li>
+        <li>No retener orina; vaciar vejiga completamente</li>
+        <li>Completar el esquema antibiótico aunque mejore</li>
+        <li>Signos de alarma: fiebre, escalofríos → acudir urgencias</li>
+        <li>Evitar ropa interior sintética ajustada; hidratación adecuada</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ LRA ═══════════════ -->
+
+<div class="seccion" id="lra">
+
+  <div class="card rojo">
+    <div class="card-header">
+      <div class="card-icon rojo">⚡</div>
+      <h2 style="color:var(--rojo);">Lesión Renal Aguda (LRA)</h2>
+    </div>
+    <p>Definición KDIGO: <strong>↑creatinina ≥0.3 mg/dL en 48 h</strong>, o ↑creatinina ≥1.5× basal en 7 días, o gasto urinario &lt;0.5 mL/kg/h por ≥6 h. Es reversible si se trata a tiempo. Mortalidad en UCI: 50–70%.</p>
+    <div class="ecuacion">TFG estimada (CKD-EPI o MDRD) basada en creatinina sérica, edad, sexo y raza</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon rojo">🗂️</div>
+      <h2>Clasificación LRA — Estadios KDIGO</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Estadio</th><th>Creatinina</th><th>Gasto urinario</th></tr>
+        <tr><td><strong>1</strong></td><td>↑0.3 mg/dL o 1.5–1.9× basal</td><td>&lt;0.5 mL/kg/h por 6–12 h</td></tr>
+        <tr><td><strong>2</strong></td><td>2.0–2.9× basal</td><td>&lt;0.5 mL/kg/h por ≥12 h</td></tr>
+        <tr><td><strong>3</strong></td><td>≥3× basal o &gt;4 mg/dL o inicio diálisis</td><td>&lt;0.3 mL/kg/h por ≥24 h o anuria ≥12 h</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2 style="font-family:'DM Serif Display',serif;margin-bottom:1rem;">Causas Prerrenales</h2>
+      <p style="font-size:0.82rem;color:var(--texto3);margin-bottom:0.8rem;">Hipoperfusión renal (60–70% de LRA)</p>
+      <ul>
+        <li>Hipovolemia (hemorragia, vómito, diarrea, quemaduras)</li>
+        <li>Insuficiencia cardíaca congestiva</li>
+        <li>Cirrosis hepática (síndrome hepatorrenal)</li>
+        <li>Sepsis (vasodilatación)</li>
+        <li>Uso de IECAs/ARA-II + deshidratación</li>
+        <li>AINEs (↓prostaglandinas vasodilatadoras)</li>
+      </ul>
+      <div class="alerta info"><span class="ico">💡</span><div>BUN/Creatinina &gt;20:1, FENa &lt;1%, orina concentrada (&gt;500 mOsm)</div></div>
+    </div>
+    <div class="card">
+      <h2 style="font-family:'DM Serif Display',serif;margin-bottom:1rem;">Causas Intra/Postrenales</h2>
+      <h3>Intrarrenales (15–25%)</h3>
+      <ul>
+        <li><strong>NTA (Necrosis Tubular Aguda):</strong> isquemia prolongada, nefrotóxicos (aminoglucósidos, contraste, cisplatino, mioglobina)</li>
+        <li>Glomerulonefritis aguda</li>
+        <li>Nefritis intersticial aguda (fármacos, autoinmune)</li>
+        <li>Vasculitis, microangiopatía trombótica</li>
+      </ul>
+      <h3>Posrrenales (5–10%)</h3>
+      <ul>
+        <li>Obstrucción bilateral (litiasis, próstata, tumor, coágulos)</li>
+        <li>Fibrosis retroperitoneal</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon rojo">🔬</div>
+      <h2>Diagnóstico y Manifestaciones</h2>
+    </div>
+    <div class="grid-2">
+      <div>
+        <h3>Laboratorio</h3>
+        <ul>
+          <li>↑Creatinina y BUN</li>
+          <li>↑K⁺ (hipercalemia) — riesgo arritmias</li>
+          <li>↓HCO₃⁻ (acidosis metabólica)</li>
+          <li>↑Fósforo, ↓Ca²⁺</li>
+          <li>Anemia normocítica</li>
+          <li>EGO: cilindros granulosos (NTA), hemáticos (GMN)</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Manifestaciones clínicas</h3>
+        <ul>
+          <li>Oliguria (&lt;400 mL/día) o anuria (&lt;100 mL/día)</li>
+          <li>Edema (retención hídrica)</li>
+          <li>Hipertensión</li>
+          <li>Síntomas urémicos: náusea, asterixis, confusión</li>
+          <li>Disnea (edema pulmonar)</li>
+          <li>Pericarditis urémica</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Indicaciones de diálisis urgente en LRA (AEIOU)</h3>
+    <div class="alerta danger"><span class="ico">🚨</span><div><strong>A</strong>cidosis metabólica grave · <strong>E</strong>lectrolitos (hipercalemia refractaria) · <strong>I</strong>ntoxicación (dializable) · <strong>O</strong>verload hídrico (sobrecarga refractaria) · <strong>U</strong>remia sintomática (&gt;100 mg/dL BUN)</div></div>
+  </div>
+
+  <div class="card morado">
+    <div class="enf-badge">🩺 Rol de Enfermería — LRA</div>
+    <div class="card-header">
+      <div class="card-icon morado">👩‍⚕️</div>
+      <h2 style="color:var(--morado);">Cuidados de Enfermería en LRA</h2>
+    </div>
+    <div class="enf-block">
+      <h4>📊 Monitorización estricta</h4>
+      <ul>
+        <li><strong>Balance hídrico horario</strong> (ingresos vs egresos) — catéter vesical en oliguria</li>
+        <li>Diuresis horaria: alarma si &lt;0.5 mL/kg/h</li>
+        <li>Peso diario (misma hora, mismo equipo) — ↑1 kg ≈ 1 L retención</li>
+        <li>Monitorización cardíaca continua (vigilar cambios por hipercalemia: T picudas, ensanchamiento QRS)</li>
+        <li>Signos vitales c/1–4 h, SpO₂, PAM</li>
+      </ul>
+    </div>
+    <div class="enf-block">
+      <h4>🎯 Intervenciones prioritarias</h4>
+      <ul>
+        <li>Administrar líquidos IV según prescripción (cristaloides en prerrenal)</li>
+        <li><strong>Suspender nefrotóxicos:</strong> AINEs, aminoglucósidos, contraste iodado</li>
+        <li>Dieta hipoproteica, hipocalémica, hipofosfórica</li>
+        <li>Restricción de líquidos si hipervolemia</li>
+        <li>Preparar y asistir en procedimientos de diálisis si indicado</li>
+        <li>Prevención de CAUTI: protocolo de sonda vesical</li>
+        <li>Prevención de úlceras por presión (paciente crítico, edematoso)</li>
+      </ul>
+    </div>
+    <div class="enf-block">
+      <h4>⚠️ Vigilar complicaciones</h4>
+      <ul>
+        <li>Hipercalemia: revisar ECG, preparar gluconato de calcio, bicarbonato, insulina+dextrosa, kayexalato</li>
+        <li>Edema pulmonar: posición Fowler, O₂, furosemida IV si indicado</li>
+        <li>Infección: fiebre, leucocitosis, focos infecciosos</li>
+        <li>Hemorragia digestiva (úlcera de estrés) → inhibidores de bomba de protones</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ERC ═══════════════ -->
+
+<div class="seccion" id="erc">
+
+  <div class="card rojo">
+    <div class="card-header">
+      <div class="card-icon rojo">🔴</div>
+      <h2 style="color:var(--rojo);">Enfermedad Renal Crónica (ERC)</h2>
+    </div>
+    <p>Definición KDIGO: <strong>anomalía de estructura o función renal por &gt;3 meses</strong>, con implicaciones para la salud. Causas más frecuentes: <strong>DM tipo 2 (40%)</strong>, HTA (27%), glomerulonefritis crónica, nefropatía por obstrucción.</p>
+    <div class="alerta danger"><span class="ico">🚨</span><div>La ERC es <strong>irreversible y progresiva</strong>. El objetivo es enlentecer la progresión y tratar complicaciones.</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon rojo">📊</div>
+      <h2>Estadios ERC (KDIGO 2012)</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Estadio</th><th>TFG (mL/min/1.73m²)</th><th>Descripción</th></tr>
+        <tr><td>G1</td><td>≥90</td><td>Normal o alta, con daño estructural</td></tr>
+        <tr><td>G2</td><td>60–89</td><td>Levemente disminuida</td></tr>
+        <tr><td>G3a</td><td>45–59</td><td>Leve a moderada</td></tr>
+        <tr><td>G3b</td><td>30–44</td><td>Moderada a grave</td></tr>
+        <tr><td>G4</td><td>15–29</td><td>Grave — preparar para TRR</td></tr>
+        <tr><td>G5</td><td>&lt;15</td><td>Fallo renal — Diálisis o trasplante</td></tr>
+      </table>
+    </div>
+    <div class="alerta info"><span class="ico">💡</span><div>La ERC también se clasifica por <strong>albuminuria</strong> (A1 &lt;30, A2 30–300, A3 &gt;300 mg/g). La combinación TFG+albuminuria predice progresión y riesgo cardiovascular.</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon rojo">🩺</div>
+      <h2>Manifestaciones del Síndrome Urémico</h2>
+    </div>
+    <div class="grid-2">
+      <div>
+        <h3>Cardiovascular</h3>
+        <ul>
+          <li>HTA (retención de Na y agua)</li>
+          <li>Pericarditis urémica</li>
+          <li>Miocardiopatía urémica</li>
+          <li>Aterosclerosis acelerada</li>
+        </ul>
+        <h3>Hematológico</h3>
+        <ul>
+          <li>Anemia (↓eritropoyetina)</li>
+          <li>Disfunción plaquetaria (sangrado)</li>
+          <li>Leucocitosis relativa</li>
+        </ul>
+        <h3>Mineral-óseo</h3>
+        <ul>
+          <li>Hiperfosfatemia → calcificaciones vasculares</li>
+          <li>Hipocalcemia → tetania, convulsiones</li>
+          <li>↑PTH → osteodistrofia renal</li>
+          <li>↓Vitamina D activa (calcitriol)</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Neurológico</h3>
+        <ul>
+          <li>Encefalopatía urémica: confusión, asterixis, coma</li>
+          <li>Neuropatía periférica: piernas inquietas, parestesias</li>
+        </ul>
+        <h3>Digestivo</h3>
+        <ul>
+          <li>Náusea, vómito, anorexia, mal sabor metálico</li>
+          <li>Gastritis urémica, sangrado GI</li>
+        </ul>
+        <h3>Piel</h3>
+        <ul>
+          <li>Prurito urémico (depósitos de Ca y fosfato)</li>
+          <li>Palidez (anemia), equimosis</li>
+          <li>Escarcha urémica (cristales de urea)</li>
+        </ul>
+        <h3>Metabólico</h3>
+        <ul>
+          <li>Acidosis metabólica crónica</li>
+          <li>Hipercalemia</li>
+          <li>Hiponatremia</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card morado">
+    <div class="enf-badge">🩺 Rol de Enfermería — ERC</div>
+    <div class="card-header">
+      <div class="card-icon morado">👩‍⚕️</div>
+      <h2 style="color:var(--morado);">Cuidados de Enfermería en ERC</h2>
+    </div>
+    <div class="enf-block">
+      <h4>🎯 Control de factores de progresión</h4>
+      <ul>
+        <li>Monitorizar PA (meta &lt;130/80 mmHg en ERC con proteinuria)</li>
+        <li>Vigilar glucemia (HbA1c &lt;7% en DM)</li>
+        <li>Administrar IECAs/ARA-II (nefroprotectores), vigilar hipercalemia</li>
+        <li>Restricción proteica (0.6–0.8 g/kg/día) según estadio</li>
+      </ul>
+    </div>
+    <div class="enf-block">
+      <h4>💊 Manejo farmacológico</h4>
+      <ul>
+        <li>Eritropoyetina + hierro IV/oral para anemia (meta Hb 10–12 g/dL)</li>
+        <li>Quelantes de fósforo (carbonato de calcio, sevelamer) con las comidas</li>
+        <li>Calcitriol o análogos de vitamina D</li>
+        <li>Bicarbonato de sodio oral en acidosis</li>
+        <li>Ajuste de dosis de todos los fármacos según TFG</li>
+      </ul>
+    </div>
+    <div class="enf-block">
+      <h4>📚 Educación al paciente ERC</h4>
+      <ul>
+        <li>Dieta renal: restricción de K⁺ (plátano, naranja, papa), fósforo (lácteos, semillas), Na⁺</li>
+        <li>Control de líquidos según diuresis residual</li>
+        <li>Evitar nefrotóxicos: AINEs, contraste, aminoglucósidos sin control</li>
+        <li>No automedicarse con suplementos herbales</li>
+        <li>Vacunación: hepatitis B, influenza, neumococo</li>
+        <li>Preparación para terapia de reemplazo renal (diálisis/trasplante)</li>
+        <li>Cuidado del acceso vascular (fístula arteriovenosa): no puncionar, no tomar PA en ese brazo</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ DIÁLISIS ═══════════════ -->
+
+<div class="seccion" id="dialisis">
+
+  <div class="card azul">
+    <div class="card-header">
+      <div class="card-icon azul">🔄</div>
+      <h2>Terapias de Reemplazo Renal (TRR)</h2>
+    </div>
+    <p>Cuando el riñón no puede mantener la homeostasis, se requiere terapia de reemplazo. Las principales modalidades son: <strong>Hemodiálisis (HD)</strong>, <strong>Diálisis Peritoneal (DP)</strong> y <strong>Trasplante Renal</strong>.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Modalidad</th><th>Mecanismo</th><th>Frecuencia</th><th>Lugar</th></tr>
+        <tr><td>Hemodiálisis</td><td>Difusión + convección a través de membrana semipermeable artificial</td><td>3×/semana, 3–4 h</td><td>Centro/domicilio</td></tr>
+        <tr><td>Diálisis peritoneal continua ambulatoria (DPCA)</td><td>Peritoneo como membrana; 3–5 intercambios/día</td><td>Diario</td><td>Domicilio</td></tr>
+        <tr><td>Diálisis peritoneal automatizada (DPA)</td><td>Cicladora nocturna</td><td>Noche</td><td>Domicilio</td></tr>
+        <tr><td>TCRR (UCI)</td><td>Continua, lenta, menor estrés hemodinámico</td><td>Continua 24h</td><td>UCI</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="img-card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Hemodialysis-en.svg/800px-Hemodialysis-en.svg.png" alt="Circuito de hemodiálisis" loading="lazy">
+    <div class="img-caption">Circuito de hemodiálisis mostrando el acceso vascular, la bomba de sangre, el dializador y el retorno al paciente. Fuente: Wikimedia Commons</div>
+  </div>
+
+  <div class="card verde">
+    <div class="card-header">
+      <div class="card-icon verde">🩸</div>
+      <h2 style="color:var(--verde);">Hemodiálisis (HD)</h2>
+    </div>
+    <h3>Principios físicos</h3>
+    <ul>
+      <li><strong>Difusión:</strong> movimiento de solutos (urea, K⁺, creatinina) del compartimento de mayor a menor concentración a través de la membrana del dializador.</li>
+      <li><strong>Ultrafiltración (convección):</strong> remoción de agua mediante presión hidrostática (TMP = presión transmembrana).</li>
+      <li><strong>Adsorción:</strong> algunas toxinas se adhieren a la membrana.</li>
+    </ul>
+    <h3>Accesos vasculares</h3>
+    <div class="acord">
+      <div class="acord-head" onclick="tog(this)">Fístula Arteriovenosa (FAV) — acceso de elección <span class="acord-arrow">▼</span></div>
+      <div class="acord-body">
+        Anastomosis quirúrgica entre arteria y vena (radiocefálica, braquiocefálica). Requiere 4–6 semanas para maduración. Más duradera, menor riesgo infección. Vigilar: thrill (frémito) y soplo; ausencia = trombosis → emergencia.
+      </div>
+    </div>
+    <div class="acord">
+      <div class="acord-head" onclick="tog(this)">Injerto (PTFE) <span class="acord-arrow">▼</span></div>
+      <div class="acord-body">
+        Material protésico entre arteria y vena. Puede usarse en 2 semanas. Mayor riesgo de trombosis e infección que FAV.
+      </div>
+    </div>
+    <div class="acord">
+      <div class="acord-head" onclick="tog(this)">Catéter venoso central (CVC) — acceso temporal <span class="acord-arrow">▼</span></div>
+      <div class="acord-body">
+        Yugular interna o femoral. Uso transitorio (semanas). Mayor riesgo de infección (bacteriemia relacionada con catéter = CRBSI). Catéter tunelizado (Permcath) para uso prolongado.
+      </div>
+    </div>
+    <h3>Complicaciones intradialíticas</h3>
+    <ul>
+      <li><strong>Hipotensión (más frecuente, 20–30%):</strong> remoción rápida de volumen, disfunción autonómica.</li>
+      <li>Calambres musculares: ultrafiltración excesiva, hiponatremia del líquido dializante.</li>
+      <li>Síndrome de desequilibrio: edema cerebral por remoción rápida de urea (primera sesión).</li>
+      <li>Fiebre/escalofríos: infección del acceso o contaminación del dializante.</li>
+      <li>Arritmias: desequilibrio electrolítico.</li>
+      <li>Embolismo aéreo: accidente poco frecuente, potencialmente mortal.</li>
+    </ul>
+  </div>
+
+  <div class="card naranja">
+    <div class="card-header">
+      <div class="card-icon naranja">🫧</div>
+      <h2 style="color:var(--naranja);">Diálisis Peritoneal (DP)</h2>
+    </div>
+    <p>Utiliza el <strong>peritoneo</strong> como membrana de diálisis. El líquido de diálisis (dializante) se infunde en la cavidad peritoneal; el soluto difunde hacia el dializante y luego se drena.</p>
+    <h3>Componentes del dializante</h3>
+    <ul>
+      <li>Glucosa hipertónica (1.5%, 2.5%, 4.25%) como agente osmótico para ultrafiltración.</li>
+      <li>Electrolitos: Na⁺, Ca²⁺, Mg²⁺, lactato/bicarbonato (tampón).</li>
+    </ul>
+    <h3>Complicaciones DP</h3>
+    <ul>
+      <li><strong>Peritonitis (más importante):</strong> líquido turbio, dolor abdominal, fiebre. Cultivo + antibiótico intraperitoneal.</li>
+      <li>Infección de sitio de salida o túnel del catéter Tenckhoff.</li>
+      <li>Hiperglucemia por absorción de glucosa del dializante.</li>
+      <li>Hernias abdominales (↑presión intraabdominal).</li>
+      <li>Pérdida de proteínas por el peritoneo (desnutrición).</li>
+    </ul>
+  </div>
+
+  <div class="card morado">
+    <div class="enf-badge">🩺 Rol de Enfermería — Hemodiálisis</div>
+    <div class="card-header">
+      <div class="card-icon morado">👩‍⚕️</div>
+      <h2 style="color:var(--morado);">Cuidados de Enfermería en Hemodiálisis</h2>
+    </div>
+    <div class="enf-block">
+      <h4>🔲 Antes de la sesión</h4>
+      <ul>
+        <li>Pesar al paciente (peso seco vs peso actual → calcular UF a remover)</li>
+        <li>Medir PA, FC, temperatura</li>
+        <li>Valorar estado del acceso vascular: palpar thrill (frémito) y auscultar soplo en FAV</li>
+        <li>Revisar laboratorios: K⁺, Hb, hematócrito</li>
+        <li>Preparar circuito extracorpóreo con técnica aséptica estricta</li>
+        <li>Programar parámetros: flujo sanguíneo, UF total, tiempo, dializante</li>
+      </ul>
+    </div>
+    <div class="enf-block">
+      <h4>🔄 Durante la sesión</h4>
+      <ul>
+        <li>Vigilar PA cada 15–30 min (alarma si cae &gt;20 mmHg o PA &lt;90/60)</li>
+        <li>Ante hipotensión: Trendelenburg, reducir UF, bolo de solución salina, avisar médico</li>
+        <li>Vigilar alarmas de la máquina: presión arterial, venosa, conductividad del dializante, detector de aire</li>
+        <li>Monitorizar temperatura, calambres, síntomas de desequilibrio</li>
+        <li>Vigilar sitio de punción: sangrado, hematoma</li>
+      </ul>
+    </div>
+    <div class="enf-block">
+      <h4>🔚 Al finalizar la sesión</h4>
+      <ul>
+        <li>Retornar sangre del circuito con SF 0.9%</li>
+        <li>Pesar al paciente post-HD (verificar UF alcanzada)</li>
+        <li>Aplicar compresión en sitios de punción de FAV (15–20 min)</li>
+        <li>Verificar PA, FC antes del alta; prevenir hipotensión ortostática</li>
+        <li>Registrar: volumen ultrafiltrado, incidencias, estado del acceso</li>
+      </ul>
+    </div>
+    <div class="enf-block">
+      <h4>📚 Educación sobre FAV al paciente</h4>
+      <ul>
+        <li>No permitir toma de PA, venopunciones ni pesos en el brazo de la FAV</li>
+        <li>Palpar el thrill diariamente → ausencia = acudir urgente</li>
+        <li>No dormir sobre el brazo de la FAV</li>
+        <li>Mantener la zona limpia y seca entre sesiones</li>
+        <li>No usar ropa o accesorios compresivos en ese brazo</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ TRASPLANTE ═══════════════ -->
+
+<div class="seccion" id="trasplante">
+
+  <div class="card verde">
+    <div class="card-header">
+      <div class="card-icon verde">💚</div>
+      <h2 style="color:var(--verde);">Trasplante Renal</h2>
+    </div>
+    <p>Terapia de reemplazo renal óptima para ERC estadio G5. Ofrece mejor calidad de vida, mayor supervivencia y menor costo a largo plazo vs diálisis crónica.</p>
+    <div class="grid-2">
+      <div>
+        <h3>Donante vivo</h3>
+        <ul>
+          <li>Mejor supervivencia del injerto</li>
+          <li>Planificación del trasplante</li>
+          <li>Compatible: familiar, no relacionado, cruzado</li>
+          <li>Riñón de cadáver: menor supervivencia</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Donante cadavérico</h3>
+        <ul>
+          <li>Muerte cerebral confirmada</li>
+          <li>Asignación por lista de espera (UNOS/CENATRA)</li>
+          <li>Mayor tiempo de isquemia fría</li>
+          <li>Lista de espera México: ~10,000 pacientes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon verde">🔬</div>
+      <h2>Compatibilidad y Evaluación</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Estudio</th><th>Objetivo</th></tr>
+        <tr><td>Grupo ABO</td><td>Compatibilidad sanguínea básica</td></tr>
+        <tr><td>HLA (A, B, DR)</td><td>Compatibilidad inmunológica; mayor match = mejor supervivencia</td></tr>
+        <tr><td>Cross-match</td><td>Prueba cruzada; si + → contraindicado (rechazo hiperagudo)</td></tr>
+        <tr><td>PRA (Panel Reactivo Ac)</td><td>Sensibilización previa; &gt;80% = alto riesgo</td></tr>
+        <tr><td>Serología viral</td><td>CMV, EBV, VHB, VHC, VIH, HTLV</td></tr>
+        <tr><td>Ecocardiograma, coronariografía</td><td>Función cardíaca pretrasplante</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon verde">⚡</div>
+      <h2>Tipos de Rechazo</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Tipo</th><th>Tiempo</th><th>Mecanismo</th><th>Tratamiento</th></tr>
+        <tr><td><strong>Hiperagudo</strong></td><td>Minutos–horas</td><td>Ac preformados anti-HLA/ABO → trombosis</td><td>Nefrectomía del injerto</td></tr>
+        <tr><td><strong>Agudo acelerado</strong></td><td>2–5 días</td><td>Ac preformados de baja tasa</td><td>Inmunosupresión intensa</td></tr>
+        <tr><td><strong>Agudo celular</strong></td><td>1 semana–6 meses</td><td>Linfocitos T citotóxicos</td><td>Metilprednisolona IV, timoglobulina</td></tr>
+        <tr><td><strong>Crónico</strong></td><td>Meses–años</td><td>Ac anti-HLA + proceso crónico → fibrosis</td><td>Optimizar inmunosupresión</td></tr>
+      </table>
+    </div>
+    <div class="alerta danger"><span class="ico">🚨</span><div>Signos de rechazo agudo: <strong>↑creatinina, fiebre, dolor en el injerto, oliguria, ↑PA</strong>. Notificar inmediatamente al médico.</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon verde">💊</div>
+      <h2>Inmunosupresión Post-Trasplante</h2>
+    </div>
+    <div class="acord">
+      <div class="acord-head" onclick="tog(this)">Esquema de triple terapia (estándar) <span class="acord-arrow">▼</span></div>
+      <div class="acord-body">
+        <ul>
+          <li><strong>Inhibidor de calcineurina:</strong> Tacrolimus (FK506) o ciclosporina → bloquea IL-2 → suprime linfocitos T</li>
+          <li><strong>Antiproliferativo:</strong> Micofenolato de mofetilo (MMF) o azatioprina → inhibe proliferación linfocitaria</li>
+          <li><strong>Esteroide:</strong> Prednisona → antiinflamatorio e inmunosupresor amplio</li>
+        </ul>
+        <div class="alerta warn"><span class="ico">⚠️</span><div>La inmunosupresión es de por vida. Las dosis disminuyen con el tiempo pero nunca se suspenden.</div></div>
+      </div>
+    </div>
+    <h3>Efectos secundarios de inmunosupresores</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Fármaco</th><th>Efectos adversos relevantes</th></tr>
+        <tr><td>Tacrolimus</td><td>Nefrotoxicidad, neurotoxicidad, DM post-trasplante, hipercalemia, HTA</td></tr>
+        <tr><td>Ciclosporina</td><td>Nefrotoxicidad, HTA, hirsutismo, hiperplasia gingival</td></tr>
+        <tr><td>MMF</td><td>Leucopenia, náusea, diarrea, teratogénico</td></tr>
+        <tr><td>Prednisona</td><td>DM, osteoporosis, obesidad, cataratas, HTA, infecciones</td></tr>
+        <tr><td>Sirolimus</td><td>Hiperlipidemia, cicatrización deficiente, neumonitis</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card morado">
+    <div class="enf-badge">🩺 Rol de Enfermería — Trasplante Renal</div>
+    <div class="card-header">
+      <div class="card-icon morado">👩‍⚕️</div>
+      <h2 style="color:var(--morado);">Cuidados de Enfermería en Trasplante Renal</h2>
+    </div>
+    <div class="enf-block">
+      <h4>🔲 Periodo preoperatorio</h4>
+      <ul>
+        <li>Preparación quirúrgica: rasurado, enema, ayuno</li>
+        <li>Catéter vesical con técnica estéril (medir diuresis desde el primer minuto)</li>
+        <li>Administrar inmunosupresión de inducción (timoglobulina, basiliximab) según protocolo</li>
+        <li>Verificar tipificación HLA, cross-match negativo, grupo sanguíneo</li>
+        <li>Apoyo emocional al paciente y familia</li>
+      </ul>
+    </div>
+    <div class="enf-block">
+      <h4>🏥 Posoperatorio inmediato (UCIA/piso trasplante)</h4>
+      <ul>
+        <li><strong>Diuresis horaria estricta</strong> — puede ser &gt;1 L/h en primeras horas (poliuria post-trasplante)</li>
+        <li>Reponer volumen ml a ml si diuresis alta (SF 0.9% o 0.45% según prescripción)</li>
+        <li>Vigilar PA (hipertensión = rechazo o nefrotoxicidad; hipotensión = hipovolemia)</li>
+        <li>Control de creatinina diaria en los primeros días</li>
+        <li>Vigilar sitio quirúrgico: drenajes, hematoma, fístula</li>
+        <li>Técnica aséptica estricta en todos los procedimientos</li>
+      </ul>
+    </div>
+    <div class="enf-block">
+      <h4>⚠️ Signos de alerta — Rechazo vs Infección</h4>
+      <ul>
+        <li><strong>Rechazo agudo:</strong> ↑creatinina, ↓diuresis, dolor en fosa iliaca derecha (injerto), fiebre, ↑PA</li>
+        <li><strong>Infección oportunista:</strong> fiebre, leucopenia, síntomas respiratorios (CMV, PJP, aspergillus)</li>
+        <li>Separar al paciente de personas con infecciones activas</li>
+        <li>Lavado de manos estricto; visitas restringidas las primeras semanas</li>
+      </ul>
+    </div>
+    <div class="enf-block">
+      <h4>📚 Educación al trasplantado (de por vida)</h4>
+      <ul>
+        <li>Tomar inmunosupresores SIEMPRE a la misma hora; <strong>nunca suspender</strong></li>
+        <li>Vigilar y registrar: PA, peso, temperatura, diuresis diariamente</li>
+        <li>Acudir de inmediato ante: fiebre, ↓diuresis, dolor en injerto</li>
+        <li>Fotoprotección (cáncer de piel aumenta ×25 en trasplantados)</li>
+        <li>Evitar contacto con personas enfermas; usar cubrebocas en temporada viral</li>
+        <li>Dieta: evitar toronja (interacción con tacrolimus/ciclosporina), crudos, agua sin purificar</li>
+        <li>No embarazo sin consultar al nefrólogo (MMF es teratogénico)</li>
+        <li>Controles nefrológicos frecuentes: primera semana diario, luego mensual</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ QUIZ ═══════════════ -->
+
+<div class="seccion" id="quiz">
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon azul">🧠</div>
+      <h2>Banco de Preguntas — Tipo Examen</h2>
+    </div>
+    <p style="font-size:0.88rem;color:var(--texto2);">25 preguntas tipo opción múltiple basadas en Guyton & Hall y competencias de enfermería. Selecciona tu respuesta para ver la retroalimentación.</p>
+  </div>
+
+  <div class="quiz-wrap" id="quizWrap"></div>
+  <div class="quiz-score" id="quizScore">
+    <div class="score-ring" id="scoreEmoji">🎉</div>
+    <h3 id="scoreText">¡Completado!</h3>
+    <p id="scoreDetail" style="opacity:0.85;font-size:0.9rem;"></p>
+    <button class="btn-reset" onclick="resetQuiz()">🔄 Volver a intentar</button>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+// ─── TABS ───
+function show(id, btn) {
+  document.querySelectorAll('.seccion').forEach(s => s.classList.remove('activa'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('activa');
+  btn.classList.add('active');
+}
+
+// ─── ACORDEÓN ───
+function tog(head) {
+  head.parentElement.classList.toggle('open');
+}
+
+// ─── QUIZ DATA ───
+const questions = [
+  {
+    q: "Según Guyton, ¿cuántos mililitros por minuto es la Tasa de Filtración Glomerular (TFG) normal en un adulto sano?",
+    opts: ["60 mL/min","125 mL/min","200 mL/min","180 mL/min"],
+    correct: 1,
+    fb: "La TFG normal es ~125 mL/min (180 L/día). Solo 1–2 L se excretan como orina. Es el parámetro más importante de la función renal."
+  },
+  {
+    q: "¿Cuál segmento de la nefrona reabsorbe aproximadamente el 65% del filtrado glomerular?",
+    opts: ["Asa de Henle","Túbulo colector","Túbulo contorneado proximal (TCP)","Túbulo contorneado distal (TCD)"],
+    correct: 2,
+    fb: "El TCP reabsorbe ~65% del filtrado incluyendo Na⁺, glucosa (100%), aminoácidos, HCO₃⁻ y agua. Tiene ribete en cepillo (microvellosidades) para aumentar su superficie."
+  },
+  {
+    q: "La rama gruesa ascendente del asa de Henle se caracteriza porque:",
+    opts: ["Es muy permeable al agua y bombea NaCl activamente","Es permeable a la úrea pero no al agua","Es impermeable al agua y bombea NaCl activamente (NKCC2)","Reabsorbe agua por acción de la ADH"],
+    correct: 2,
+    fb: "La rama gruesa ascendente es el segmento 'diluyente': bombea NaCl activamente via NKCC2 (sensible a furosemida) pero es IMPERMEABLE al agua. Esto genera el gradiente osmótico medular clave para concentrar la orina."
+  },
+  {
+    q: "¿Cuál hormona inserta aquaporina-2 (AQP2) en la membrana luminal del túbulo colector?",
+    opts: ["Aldosterona","ANP (Péptido natriurético auricular)","ADH / Vasopresina","Angiotensina II"],
+    correct: 2,
+    fb: "La ADH actúa sobre receptores V2 → ↑AMPc → fosforila AQP2 → inserción en membrana luminal → permeabilidad al agua. Sin ADH la orina es muy diluida (~50 mOsm/L)."
+  },
+  {
+    q: "En la Enfermedad Renal Crónica (ERC), ¿cuál es la causa más frecuente a nivel mundial?",
+    opts: ["Glomerulonefritis crónica","Diabetes mellitus tipo 2","Hipertensión arterial","Lupus eritematoso sistémico"],
+    correct: 1,
+    fb: "La DM tipo 2 es la causa más frecuente de ERC (~40%), seguida de HTA (~27%). La nefropatía diabética causa proteinuria, hipertensión y deterioro progresivo de la TFG."
+  },
+  {
+    q: "Según KDIGO, la Lesión Renal Aguda (LRA) se define por un aumento de creatinina de:",
+    opts: ["≥0.1 mg/dL en 24 h","≥0.3 mg/dL en 48 h","≥0.5 mg/dL en 72 h","≥1.0 mg/dL en 1 semana"],
+    correct: 1,
+    fb: "Criterios KDIGO para LRA: ↑Cr ≥0.3 mg/dL en 48 h, O ↑Cr ≥1.5× basal en 7 días, O gasto urinario <0.5 mL/kg/h por ≥6 h."
+  },
+  {
+    q: "¿Cuál de las siguientes es la causa intrarrenal más común de Lesión Renal Aguda (LRA)?",
+    opts: ["Obstrucción bilateral de uréteres","Insuficiencia cardíaca congestiva","Necrosis Tubular Aguda (NTA)","Estenosis de arteria renal"],
+    correct: 2,
+    fb: "La NTA es la causa intrarrenal más frecuente. Se debe a isquemia prolongada (prerrenal no corregida) o nefrotóxicos (aminoglucósidos, contraste iodado, mioglobinuria, cisplatino)."
+  },
+  {
+    q: "El agente causal más frecuente de las infecciones de vías urinarias no complicadas es:",
+    opts: ["Klebsiella pneumoniae","Pseudomonas aeruginosa","Staphylococcus saprophyticus","Escherichia coli"],
+    correct: 3,
+    fb: "E. coli causa el 75–80% de IVU no complicadas en la comunidad. Tiene factores de virulencia como fimbrias tipo 1 y P que facilitan la adherencia al urotelio."
+  },
+  {
+    q: "¿Cuál es el gold standard para el diagnóstico de infección de vías urinarias?",
+    opts: ["Examen general de orina (EGO)","Urocultivo con ≥10⁵ UFC/mL","Tinción de Gram de orina","Proteína C reactiva elevada"],
+    correct: 1,
+    fb: "El urocultivo es el gold standard. Se considera significativo con ≥10⁵ UFC/mL en muestra de chorro medio. En IVU asociada a sonda vesical el umbral es ≥10³ UFC/mL."
+  },
+  {
+    q: "En hemodiálisis, el acceso vascular de primera elección es:",
+    opts: ["Catéter venoso central femoral","Catéter tunelizado (Permcath)","Fístula arteriovenosa (FAV) nativa","Injerto de PTFE"],
+    correct: 2,
+    fb: "La FAV nativa (anastomosis arteria-vena, generalmente radiocefálica) es el acceso de elección: mayor durabilidad, menor tasa de infección y trombosis, mejor supervivencia del acceso."
+  },
+  {
+    q: "Al valorar una fístula arteriovenosa (FAV), el hallazgo NORMAL esperado es:",
+    opts: ["Ausencia de pulso en la zona","Frialdad y palidez distal al acceso","Thrill (frémito) palpable y soplo audible","Edema severo en el brazo"],
+    correct: 2,
+    fb: "El thrill (vibración palpable) y el soplo audible (con estetoscopio) indican flujo adecuado en la FAV. Su AUSENCIA es una emergencia que indica trombosis y requiere notificación inmediata."
+  },
+  {
+    q: "Durante una sesión de hemodiálisis, el paciente presenta hipotensión arterial súbita. ¿Cuál es la primera intervención de enfermería?",
+    opts: ["Administrar adrenalina IV","Detener la diálisis completamente","Colocar en Trendelenburg y reducir la tasa de ultrafiltración","Administrar furosemida IV"],
+    correct: 2,
+    fb: "Ante hipotensión intradialítica: (1) Trendelenburg, (2) reducir o detener la UF, (3) infundir bolo de SF 0.9% (100–200 mL), (4) avisar al médico. La hipotensión es la complicación intradialítica más frecuente."
+  },
+  {
+    q: "¿Cuál es la complicación más frecuente y temida de la diálisis peritoneal?",
+    opts: ["Hernia abdominal","Peritonitis bacteriana","Hiperglucemia","Pérdida de función residual renal"],
+    correct: 1,
+    fb: "La peritonitis es la complicación más importante de la DP. Se presenta con líquido turbio, dolor abdominal y fiebre. Requiere cultivo del efluente y antibióticos intraperitoneales. Es causa de abandono de la técnica."
+  },
+  {
+    q: "¿Cuál tipo de rechazo del trasplante renal ocurre minutos u horas después del trasplante y es mediado por anticuerpos preformados?",
+    opts: ["Rechazo crónico","Rechazo agudo celular","Rechazo hiperagudo","Rechazo agudo acelerado"],
+    correct: 2,
+    fb: "El rechazo hiperagudo ocurre minutos a horas post-trasplante. Es mediado por anticuerpos preformados anti-HLA o anti-ABO que activan el complemento → trombosis del injerto → necrosis. Requiere nefrectomía del injerto."
+  },
+  {
+    q: "Un paciente trasplantado renal llega con fiebre, ↑creatinina, ↓diuresis y dolor en la fosa iliaca derecha. ¿Qué debe sospecharse?",
+    opts: ["Infección urinaria baja","Rechazo agudo del injerto","Toxicidad por tacrolimus","Peritonitis"],
+    correct: 1,
+    fb: "Los signos clásicos de rechazo agudo son: ↑creatinina, ↓diuresis, fiebre, dolor sobre el injerto (fosa iliaca) y ↑PA. Se confirma con biopsia renal. Se trata con metilprednisolona IV en pulsos."
+  },
+  {
+    q: "¿Cuál es el principal mecanismo de acción del tacrolimus (FK506) como inmunosupresor?",
+    opts: ["Inhibe la síntesis de ADN de linfocitos B","Bloquea la IL-2 inhibiendo la calcineurina → suprime linfocitos T","Inhibe el factor de necrosis tumoral (TNF)","Activa linfocitos T reguladores"],
+    correct: 1,
+    fb: "Tacrolimus bloquea la calcineurina → no se produce IL-2 → los linfocitos T no se activan ni proliferan. Es el principal inmunosupresor post-trasplante. Su nivel sérico debe monitorizarse (nefrotóxico a altas concentraciones)."
+  },
+  {
+    q: "¿Cuál es la presión de filtración neta normal en el glomérulo según Guyton?",
+    opts: ["~5 mmHg","~10 mmHg","~20 mmHg","~32 mmHg"],
+    correct: 1,
+    fb: "Presión de filtración neta = PGC(60) − PBS(18) − πGC(32) + πBS(0) = 10 mmHg. Esta fuerza neta positiva impulsa la filtración de ~125 mL/min."
+  },
+  {
+    q: "La anemia en la Enfermedad Renal Crónica se debe principalmente a:",
+    opts: ["Pérdidas por sangrado gastrointestinal crónico","Déficit de vitamina B12 por malabsorción","↓Producción de eritropoyetina por el riñón dañado","Hemólisis autoinmune"],
+    correct: 2,
+    fb: "Las células peritubulares del riñón producen eritropoyetina (EPO) en respuesta a hipoxia. En ERC avanzada, la producción de EPO disminuye drásticamente → anemia normocítica normocrómica. Se trata con EPO recombinante + hierro IV."
+  },
+  {
+    q: "¿Cuál electrolito debe monitorizarse con mayor prioridad en un paciente con LRA oligúrica?",
+    opts: ["Sodio","Potasio (K⁺)","Calcio","Fósforo"],
+    correct: 1,
+    fb: "La hipercalemia es la complicación más peligrosa y aguda de la LRA oligúrica. K⁺ >6.5 mEq/L puede causar arritmias letales. Se monitoriza con ECG (T picudas → QRS ancho → FV). Tratamiento: gluconato de Ca²⁺, insulina+dextrosa, kayexalato, diálisis."
+  },
+  {
+    q: "¿Cuál es la técnica correcta para recolectar una muestra de orina para urocultivo?",
+    opts: ["Recolectar la primera orina del chorro directamente en frasco","Limpiar el meato, desechar el primer chorro, recolectar el chorro medio en recipiente estéril","Obtener orina de la bolsa colectora del catéter vesical","Recolectar con muestra de 24 horas"],
+    correct: 1,
+    fb: "La técnica correcta es: limpiar el meato urinario (adelante→atrás en mujeres), desechar el primer chorro (arrastra contaminación uretral), recolectar el chorro medio en frasco estéril. Procesar en <2 h o refrigerar."
+  },
+  {
+    q: "En la educación de un paciente con ERC sobre la dieta, ¿cuál alimento se debe restringir principalmente para controlar la hipercalemia?",
+    opts: ["Arroz blanco","Plátano, naranja, papa, tomate","Pan blanco","Aceite de oliva"],
+    correct: 1,
+    fb: "Plátano, naranja, papa, tomate, aguacate, leguminosas y frutos secos son ricos en potasio y deben restringirse en ERC. La hipercalemia es una complicación grave. También se restringe fósforo (lácteos, semillas) y sodio."
+  },
+  {
+    q: "¿Cuál es el estadio de ERC donde se debe preparar al paciente para terapia de reemplazo renal (diálisis o trasplante)?",
+    opts: ["G2","G3a","G4","G5"],
+    correct: 2,
+    fb: "En G4 (TFG 15–29 mL/min), aunque el paciente aún no necesita diálisis, se debe preparar: crear acceso vascular (FAV), educación sobre modalidades de diálisis, evaluación para trasplante. En G5 (<15 mL/min) ya es urgente iniciar TRR."
+  },
+  {
+    q: "¿Cuál de los siguientes es un signo de pielonefritis aguda que diferencia de cistitis?",
+    opts: ["Disuria y polaquiuria","Dolor suprapúbico leve","Puñopercusión lumbar positiva con fiebre >38.5°C","Orina turbia con olor fétido"],
+    correct: 2,
+    fb: "La pielonefritis afecta la pelvis y el parénquima renal, cursando con fiebre alta, escalofríos y puñopercusión costovertebral positiva (dolor lumbar al percutir). La cistitis es de vías bajas: disuria, polaquiuria, dolor suprapúbico, SIN fiebre alta."
+  },
+  {
+    q: "Un paciente trasplantado renal acude por diarrea. Su medicamento de inmunosupresión que puede causar este efecto adverso es:",
+    opts: ["Tacrolimus","Micofenolato de mofetilo (MMF)","Prednisona","Sirolimus"],
+    correct: 1,
+    fb: "El micofenolato de mofetilo (MMF) frecuentemente causa síntomas gastrointestinales: náusea, diarrea, dolor abdominal, que pueden requerir ajuste de dosis o cambio a formulación entérica (EC-MPS). También causa leucopenia."
+  },
+  {
+    q: "¿Cuál es la mnemotecnia correcta para recordar las indicaciones de diálisis urgente en LRA?",
+    opts: ["RICE: Rechazo, Infección, Creatinina elevada, Edema","AEIOU: Acidosis, Electrolitos, Intoxicación, Overload (sobrecarga), Uremia","FAST: Fiebre, Anuria, Sodio bajo, Toxinas","HALT: Hipercalemia, Anuria, LRA, Toxicidad"],
+    correct: 1,
+    fb: "AEIOU: A=Acidosis metabólica grave refractaria, E=Electrolitos (hipercalemia severa), I=Intoxicación (tóxicos dializables: litio, metanol), O=Overload hídrico refractario, U=Uremia sintomática (encefalopatía, pericarditis, BUN>100 mg/dL)."
+  }
+];
+
+let answered = 0;
+let score = 0;
+
+function buildQuiz() {
+  const wrap = document.getElementById('quizWrap');
+  wrap.innerHTML = '';
+  answered = 0; score = 0;
+  questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-card';
+    div.id = 'qc' + i;
+    div.innerHTML = `
+      <div class="quiz-num">Pregunta ${i+1} de ${questions.length}</div>
+      <div class="quiz-q">${q.q}</div>
+      <div class="quiz-opts">
+        ${q.opts.map((o,j) => `<button class="opt" onclick="answer(${i},${j},this)">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}
+      </div>
+      <div class="quiz-fb" id="fb${i}"></div>
+    `;
+    wrap.appendChild(div);
+  });
+  document.getElementById('quizScore').style.display = 'none';
+}
+
+function answer(qi, optIdx, btn) {
+  const q = questions[qi];
+  const container = document.getElementById('qc' + qi);
+  if (container.dataset.done) return;
+  container.dataset.done = '1';
+  const opts = container.querySelectorAll('.opt');
+  opts.forEach(o => o.disabled = true);
+  const fb = document.getElementById('fb' + qi);
+  if (optIdx === q.correct) {
+    btn.classList.add('correct');
+    fb.className = 'quiz-fb ok';
+    fb.innerHTML = '✅ ' + q.fb;
+    score++;
+  } else {
+    btn.classList.add('wrong');
+    opts[q.correct].classList.add('correct');
+    fb.className = 'quiz-fb bad';
+    fb.innerHTML = '❌ ' + q.fb;
+  }
+  fb.style.display = 'block';
+  answered++;
+  if (answered === questions.length) showScore();
+}
+
+function showScore() {
+  const pct = Math.round((score / questions.length) * 100);
+  const scoreDiv = document.getElementById('quizScore');
+  const emoji = pct >= 80 ? '🏆' : pct >= 60 ? '👍' : '📚';
+  document.getElementById('scoreEmoji').textContent = emoji;
+  document.getElementById('scoreText').textContent = `${score}/${questions.length} correctas (${pct}%)`;
+  document.getElementById('scoreDetail').textContent = pct >= 80 ? '¡Excelente preparación para tu examen!' : pct >= 60 ? 'Buen resultado. Repasa los temas fallados.' : 'Sigue estudiando. Revisa la guía y vuelve a intentarlo.';
+  scoreDiv.style.display = 'block';
+  scoreDiv.scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetQuiz() { buildQuiz(); window.scrollTo({top: document.getElementById('quiz').offsetTop - 60, behavior:'smooth'}); }
+
+buildQuiz();
+</script>
+
+</body>
+</html>
